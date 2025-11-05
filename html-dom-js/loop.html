@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <title>Loop Example</title>
+</head>
+<body>
+
+    <input type="number" id="num1" placeholder="Ievadi pirmo skaitli">
+    <input type="number" id="num2" placeholder="Ievadi otro skaitli">
+    <button id="showBtn">Parādīt skaitļus</button>
+
+    <p id="result"></p>
+
+    <script>
+        const input1 = document.getElementById("num1");
+        const input2 = document.getElementById("num2");
+        const button = document.getElementById("showBtn");
+        const result = document.getElementById("result");
+
+        button.addEventListener("click", function() {
+            const n1 = Number(input1.value);
+            const n2 = Number(input2.value);
+
+            if (!Number.isInteger(n1) || !Number.isInteger(n2) || n1 <= 0 || n2 <= 0) {
+                alert("Abi skaitļi ir jāievada kā naturāli skaitļi!");
+                return;
+            }
+            if (n1 >= n2) {
+                alert("Pirmajam skaitlim jābūt mazākam par otro!");
+                return;
+            }
+            let numbers = [];
+            for (let i = n1; i <= n2; i++) {
+                numbers.push(i);
+                console.log(i);
+            }
+            result.innerText = "Skaitļi: " + numbers.join(", ");
+        });
+    </script>
+</body>
+</html>
